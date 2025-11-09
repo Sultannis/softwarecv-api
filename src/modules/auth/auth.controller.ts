@@ -16,7 +16,7 @@ export class AuthController {
     res.cookie('accessToken', accessToken, {
       httpOnly: process.env.NODE_ENV === 'production' ? true : false,
       secure: process.env.NODE_ENV === 'production' ? true : false,
-      sameSite: 'none',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 1000 * 60 * 60 * 12 * 365,
     });
 

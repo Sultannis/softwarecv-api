@@ -9,6 +9,10 @@ import { configList } from './config';
 
 import { User } from './common/entities/user.entity';
 import { UploadedResume } from './common/entities/uploaded-resume.entity';
+import { Resume } from './common/entities/resume.entity';
+import { ResumeExperience } from './common/entities/resume-experience.entity';
+import { ResumeEducation } from './common/entities/resume-education.entity';
+import { ResumeSkill } from './common/entities/resume-skill.entity';
 
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
@@ -30,7 +34,7 @@ import { ResumesModule } from './modules/resumes/resumes.module';
 
         return {
           ...databaseConfig,
-          entities: [User, UploadedResume],
+          entities: [User, UploadedResume, Resume, ResumeExperience, ResumeEducation, ResumeSkill],
           database: databaseConfig.database,
           ssl:
             appConfig.appEnv === 'local'

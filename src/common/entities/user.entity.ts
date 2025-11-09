@@ -1,6 +1,7 @@
 import { Entity, Column, PrimaryColumn, BeforeInsert, OneToMany } from 'typeorm';
 import { v7 as uuidv7 } from 'uuid';
 import { UploadedResume } from './uploaded-resume.entity';
+import { Resume } from './resume.entity';
 
 @Entity('users')
 export class User {
@@ -62,4 +63,7 @@ export class User {
 
   @OneToMany(() => UploadedResume, (uploadedResume) => uploadedResume.user)
   uploadedResumes: UploadedResume[];
+
+  @OneToMany(() => Resume, (resume) => resume.user)
+  resumes: Resume[];
 }

@@ -8,9 +8,11 @@ import {
   BeforeInsert,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 import { v7 as uuidv7 } from 'uuid';
 import { User } from './user.entity';
+import { Resume } from './resume.entity';
 
 @Entity('uploaded_resumes')
 export class UploadedResume {
@@ -28,7 +30,7 @@ export class UploadedResume {
   s3Url: string;
 
   @Column({ name: 'claude_file_meta', type: 'jsonb' })
-  claudeFileMeta: string;
+  claudeFileMeta: Record<string, unknown>;
 
   @Column({ name: 'feedback', type: 'text', nullable: true })
   feedback: string | null;
@@ -45,4 +47,7 @@ export class UploadedResume {
   @JoinColumn({ name: 'user_id' })
   @ManyToOne(() => User, (user) => user.uploadedResumes)
   user: User;
+
+  @OneToMany(() => Resume, (resume) => resume.uploadedResume)
+  resumes: Resume[];
 }
